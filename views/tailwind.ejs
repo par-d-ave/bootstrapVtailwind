@@ -1,2 +1,41 @@
-<h1><%= cabecera.nombre %></h1>
-<p><%= tarjetas.length %> tarjetas</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= cabecera.nombre %> | Tailwind</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen bg-[#f8f9fa] text-[#212529]">
+
+  <header class="bg-[#212529] text-white py-6">
+    <div class="max-w-[1140px] mx-auto px-3 flex items-center gap-4">
+      <img src="<%= cabecera.logo %>" alt="Logo de <%= cabecera.nombre %>" width="80" height="80" class="w-20 h-20 rounded-full">
+      <div>
+        <h1 class="text-[2rem] leading-[1.2] font-medium"><%= cabecera.nombre %></h1>
+        <p class="text-white/50"><%= cabecera.slogan %></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="grow w-full max-w-[1140px] mx-auto px-3 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 min-[992px]:grid-cols-3 gap-6">
+      <% tarjetas.forEach(t => { %>
+        <article class="flex flex-col bg-white border border-black/[.175] rounded-md shadow-sm overflow-hidden">
+          <img src="<%= t.imagen %>" alt="<%= t.titulo %>" class="w-full">
+          <div class="p-4">
+            <span class="inline-block bg-[#198754] text-white text-xs font-bold px-2.5 py-1 rounded-md mb-2"><%= t.etiqueta %></span>
+            <h2 class="text-xl leading-[1.2] font-medium mb-2"><%= t.titulo %></h2>
+            <p><%= t.descripcion %></p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+
+  <footer class="bg-[#212529] text-white text-center py-3">
+    <%= cabecera.nombre %>
+  </footer>
+
+</body>
+</html>
