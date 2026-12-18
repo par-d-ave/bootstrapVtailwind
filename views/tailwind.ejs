@@ -9,7 +9,7 @@
 <body class="flex flex-col min-h-screen bg-[#f8f9fa] text-[#212529]">
 
   <header class="bg-[#212529] text-white py-6">
-    <div class="max-w-[1140px] mx-auto px-3 flex items-center gap-4">
+    <div class="w-full mx-auto px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] flex items-center gap-4">
       <img src="<%= cabecera.logo %>" alt="Logo de <%= cabecera.nombre %>" width="80" height="80" class="w-20 h-20 rounded-full">
       <div>
         <h1 class="text-[2rem] leading-[1.2] font-medium"><%= cabecera.nombre %></h1>
@@ -18,13 +18,13 @@
     </div>
   </header>
 
-  <main class="grow w-full max-w-[1140px] mx-auto px-3 py-12">
+  <main class="grow w-full mx-auto px-3 py-12 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
     <div class="grid grid-cols-1 md:grid-cols-2 min-[992px]:grid-cols-3 gap-6">
       <% tarjetas.forEach(t => { %>
-        <article class="flex flex-col bg-white border border-black/[.175] rounded-md shadow-sm overflow-hidden">
+        <article class="flex flex-col bg-white border border-black/[.175] rounded-md shadow-[0_.125rem_.25rem_rgba(0,0,0,.075)] overflow-hidden">
           <img src="<%= t.imagen %>" alt="<%= t.titulo %>" class="w-full">
           <div class="p-4">
-            <span class="inline-block bg-[#198754] text-white text-xs font-bold px-2.5 py-1 rounded-md mb-2"><%= t.etiqueta %></span>
+            <span class="inline-block bg-[#198754] text-white text-[.75em] font-bold leading-none px-[.65em] py-[.35em] rounded-md mb-2"><%= t.etiqueta %></span>
             <h2 class="text-xl leading-[1.2] font-medium mb-2"><%= t.titulo %></h2>
             <p><%= t.descripcion %></p>
           </div>
@@ -33,7 +33,7 @@
     </div>
   </main>
 
-  <footer class="bg-[#212529] text-white text-center py-3">
+  <footer class="bg-[#212529] text-white text-center py-4">
     <%= cabecera.nombre %>
   </footer>
 
